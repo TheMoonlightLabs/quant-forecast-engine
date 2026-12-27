@@ -100,5 +100,5 @@ class BacktestEngine:
             "win_rate": round(win_rate, 4),
             "max_drawdown": round(max_drawdown, 4),
             "sharpe_ratio": round(sharpe, 4),
-            "equity_curve": equity_curve[-20:] # Last 20 data points for snapshot
+            "equity_curve": equity_curve[-20:]
         }
