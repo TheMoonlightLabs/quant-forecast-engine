@@ -1,0 +1,13 @@
+# QuantPredict Engine — LLM System Context
+
+QuantPredict Engine provides empirical probability calibration, microstructure volatility estimation, and event prediction backtesting for autonomous agents.
+
+## Core Capabilities
+- Empirical Brier Score, ECE, Log Loss, and Platt scaling.
+- Extreme-value volatility estimators (Parkinson, Garman-Klass) on live crypto candles.
+- Kelly criterion sizing and walk-forward equity simulation.
+
+## Machine Interface
+- API Documentation: /openapi.json
+- Integration Guide: /SKILL.md
+- Health check: /health
