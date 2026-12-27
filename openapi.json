@@ -1,0 +1,69 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "QuantPredict Engine API",
+    "version": "1.0.0",
+    "description": "Deterministic quantitative forecasting, empirical calibration, volatility modeling, and prediction market backtesting engine."
+  },
+  "paths": {
+    "/v1/calibrate": {
+      "post": {
+        "summary": "Calculate Brier Score, ECE, Log Loss, and reliability bins",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "forecasts": { "type": "array", "items": { "type": "number" } },
+                  "outcomes": { "type": "array", "items": { "type": "integer" } },
+                  "num_bins": { "type": "integer", "default": 10 }
+                },
+                "required": ["forecasts", "outcomes"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Calibration analysis results" }
+        }
+      }
+    },
+    "/v1/backtest": {
+      "post": {
+        "summary": "Run empirical backtest with fractional Kelly bankroll management",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "trades": { "type": "array" },
+                  "initial_bankroll": { "type": "number", "default": 1000.0 },
+                  "kelly_fraction": { "type": "number", "default": 0.25 }
+                },
+                "required": ["trades"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Backtest metrics, Sharpe ratio, and equity curve" }
+        }
+      }
+    },
+    "/v1/volatility": {
+      "get": {
+        "summary": "Fetch live Binance OHLCV and compute Parkinson & Garman-Klass volatility",
+        "parameters": [
+          { "name": "symbol", "in": "query", "schema": { "type": "string", "default": "BTCUSDT" } }
+        ],
+        "responses": {
+          "200": { "description": "Live volatility metrics and strike probabilities" }
+        }
+      }
+    }
+  }
+}
