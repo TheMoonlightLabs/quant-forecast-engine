@@ -42,20 +42,15 @@ class TestQuantEngine(unittest.TestCase):
         self.assertEqual(len(bins), 5)
 
     def test_platt_scaling(self):
-        # logit 0.0 with a=1, b=0 gives 0.5
         p = platt_scaling_calibrate(0.0, a=1.0, b=0.0)
         self.assertAlmostEqual(p, 0.5)
         p_high = platt_scaling_calibrate(2.0, a=1.0, b=0.0)
         self.assertGreater(p_high, 0.8)
 
     def test_fractional_kelly_sizing(self):
-        # 60% probability, price 0.50 (even money)
-        # full kelly = (0.6 - 0.5) / 0.5 = 0.2
-        # quarter kelly = 0.05
         f = fractional_kelly(prob=0.60, market_price=0.50, fraction=0.25)
         self.assertAlmostEqual(f, 0.05)
 
-        # No edge -> 0
         f_no_edge = fractional_kelly(prob=0.45, market_price=0.50, fraction=0.25)
         self.assertEqual(f_no_edge, 0.0)
 
@@ -91,11 +86,9 @@ class TestQuantEngine(unittest.TestCase):
         self.assertGreater(signals["garman_klass_volatility"], 0.0)
 
     def test_binary_probability_estimate(self):
-        # At the money with 0 drift: probability should be ~50%
         p_atm = binary_probability_estimate(current_price=100.0, strike_price=100.0, annual_vol=0.5, time_to_expiry_days=30)
         self.assertAlmostEqual(p_atm, 0.47, delta=0.05)
         
-        # In the money: price 150 vs strike 100
         p_itm = binary_probability_estimate(current_price=150.0, strike_price=100.0, annual_vol=0.5, time_to_expiry_days=30)
         self.assertGreater(p_itm, 0.90)
 
